@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NFC Attendance System</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>NFC Attendance System</h1>
+            <p class="subtitle">Mobile Web NFC &amp; Laptop USB Reader Ready</p>
+        </header>
+
+        <!-- Scanner Card -->
+        <section class="card">
+            <h2>1. Scan Card</h2>
+            <button id="startNfcBtn" class="btn primary">Start Phone NFC Scanner</button>
+            <p id="nfcSupportHint" class="hint">Tap above on Android Chrome, or use a USB reader on PC.</p>
+
+            <div class="input-group">
+                <label for="usbInput">Laptop USB Reader / Manual ID</label>
+                <input type="text" id="usbInput" placeholder="Tap card on USB reader or type ID + Enter"
+                    autocomplete="off" />
+            </div>
+
+            <div id="statusBanner" class="status idle">Ready — waiting for card tap...</div>
+        </section>
+
+        <!-- Register Student Card -->
+        <section class="card">
+            <h2>2. Register Student Card</h2>
+            <form id="regForm">
+                <input type="text" id="regUid" placeholder="Card UID (auto-fills when unknown card is tapped)"
+                    required />
+                <input type="text" id="regName" placeholder="Student Full Name" required />
+                <input type="text" id="regRoll" placeholder="Roll Number (e.g., 101)" required />
+                <button type="submit" class="btn secondary">Save Student</button>
+            </form>
+        </section>
+
+        <!-- Attendance Log Card -->
+        <section class="card">
+            <div class="row-between">
+                <h2>3. Today's Attendance (<span id="presentCount">0</span>)</h2>
+                <div class="btn-group">
+                    <button id="exportCsvBtn" class="btn small">Export CSV</button>
+                    <button id="clearLogsBtn" class="btn small danger">Clear</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Roll</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Registered Students List -->
+        <section class="card">
+            <h2>Registered Students (<span id="studentCount">0</span>)</h2>
+            <ul id="studentList" class="student-list"></ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
